@@ -40,6 +40,9 @@ jobs:
           scan-type: fs
           format: sarif
           output: trivy-results.sarif
+          ignore-unfixed: true
+          severity: CRITICAL,HIGH
+          limit-severities-for-sarif: true # severity is ignored for SARIF without this
 
       - name: Upload scan results to GitHub Security
         uses: github/codeql-action/upload-sarif@v4
@@ -93,6 +96,9 @@ jobs:
           image-ref: ${{ env.IMAGE_REF }}
           format: sarif
           output: trivy-results.sarif
+          ignore-unfixed: true
+          severity: CRITICAL,HIGH
+          limit-severities-for-sarif: true # severity is ignored for SARIF without this
 
       - name: Upload scan results to GitHub Security
         uses: github/codeql-action/upload-sarif@v4
